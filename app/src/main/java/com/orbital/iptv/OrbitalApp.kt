@@ -11,6 +11,19 @@ import android.view.WindowManager
 class OrbitalApp : Application() {
     override fun onCreate() {
         super.onCreate()
+                Thread.setDefaultUncaughtExceptionHandler { _, throwable ->
+            val msg = android.util.Log.getStackTraceString(throwable)
+            try {
+                val cm = getSystemService(CLIPBOARD_SERVICE) as android.content.ClipboardManager
+                cm.setPrimaryClip(android.content.ClipData.newPlainText("CrashLog", msg))
+            } catch (_: Exception) {}
+            android.os.Handler(android.os.Looper.getMainLooper()).post {
+                android.widget.Toast.makeText(this, "CRASH: ${throwable.message}", android.widget.Toast.LENGTH_LONG).show()
+            }
+            Thread.sleep(2500)
+            android.os.Process.killProcess(android.os.Process.myPid())
+        }
+
         com.orbital.iptv.utils.TickerManager.pruneStale(this)
         registerActivityLifecycleCallbacks(object : ActivityLifecycleCallbacks {
             override fun onActivityCreated(a: Activity, b: Bundle?) =
