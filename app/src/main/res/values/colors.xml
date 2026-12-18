@@ -1,14 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Sky UK 1990s Palette -->
-    <color name="orbital_dark_blue">#0D1B35</color>
-    <color name="sky_mid_blue">#1A3560</color>
-    <color name="sky_header_blue">#1E3D72</color>
-    <color name="sky_tab_selected">#132B55</color>
-    <color name="sky_cyan">#00CCFF</color>
-    <color name="sky_yellow">#FFCC00</color>
+    <!-- Royal Mauve, Sky Blue & Pure White Theme -->
+    <color name="orbital_dark_blue">#2E1065</color>
+    <color name="sky_mid_blue">#4C1D95</color>
+    <color name="sky_header_blue">#5B21B6</color>
+    <color name="sky_tab_selected">#0284C7</color>
+    <color name="sky_cyan">#38BDF8</color>
+    <color name="sky_yellow">#F8FAFC</color>
     <color name="sky_white">#FFFFFF</color>
-    <color name="sky_input_bg">#0A1525</color>
-    <color name="sky_red">#FF2222</color>
-    <color name="sky_light_blue">#4488CC</color>
+    <color name="sky_input_bg">#1E1B4B</color>
+    <color name="sky_red">#EF4444</color>
+    <color name="sky_light_blue">#BAE6FD</color>
 </resources>
