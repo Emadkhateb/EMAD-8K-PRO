@@ -226,3 +226,9 @@ function setMode(m){
 <html lang="ar" dir="rtl">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>تم الإرسال</title>
+<style>body{margin:0;font-family:sans-serif;background:#1E0B3B;color:#fff;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px}.box{background:#2E1065;border:2px solid #38BDF8;border-radius:20px;padding:30px}</style>
+</head>
+<body><div class="box"><h2>✅ تم إرسال البيانات بنجاح!</h2><p style="color:#BAE6FD">جاري تسجيل الدخول وتشغيل القنوات على التلفاز الآن...</p></div></body>
+</html>
+""".trimIndent()
+}
