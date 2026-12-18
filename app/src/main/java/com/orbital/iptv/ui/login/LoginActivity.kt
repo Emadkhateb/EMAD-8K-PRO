@@ -122,7 +122,7 @@ class LoginActivity : AppCompatActivity() {
                 binding.etServerUrl.setText(parsedM3u.first)
                 binding.etUsername.setText(parsedM3u.second)
                 binding.etPassword.setText(parsedM3u.third)
-                authenticate(parsedM3u.first, parsedM3u.second, parsedM3u.third, name)
+                authenticate(parsedM3u.first, parsedM3u.second, parsedM3u.third,"EMAD 8K PRO")
                 return@setOnClickListener
             }
 
