@@ -196,7 +196,8 @@ class LoginActivity : AppCompatActivity() {
         val pushUrl = server.getServerUrl()
         binding.tvStatus.text = "QR / PHONE LINK: $pushUrl"
 
-        val rootGroup = binding.root as? android.view.ViewGroup ?: return
+                val outer = binding.root as? android.view.ViewGroup ?: return
+        val rootGroup = (outer.getChildAt(0) as? android.view.ViewGroup) ?: outer
         val qrCard = android.widget.LinearLayout(this).apply {
             orientation = android.widget.LinearLayout.VERTICAL
             gravity = android.view.Gravity.CENTER
