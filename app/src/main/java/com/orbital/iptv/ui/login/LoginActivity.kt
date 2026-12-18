@@ -239,4 +239,9 @@ class LoginActivity : AppCompatActivity() {
             null
         }
     }
-          
+      override fun onDestroy() {
+        qrServer?.stop()
+        super.onDestroy()
+    }
+}
+        
