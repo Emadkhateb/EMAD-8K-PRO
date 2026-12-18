@@ -26,6 +26,7 @@ class LoginActivity : AppCompatActivity() {
 
     private lateinit var binding: ActivityLoginBinding
     private val repository = XtreamRepository()
+    private var qrServer: com.orbital.iptv.utils.QrPushServer? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -50,7 +51,8 @@ class LoginActivity : AppCompatActivity() {
         setupClickListeners()
         setupKeyboardOnFocus()
         animateIn()
-    }
+          startQrPushServer()
+  }
 
     private fun prefillForm() {
         val profile = PrefsManager.getActiveProfile(this)
@@ -115,6 +117,15 @@ class LoginActivity : AppCompatActivity() {
             val user = binding.etUsername.text.toString().trim()
             val pass = binding.etPassword.text.toString().trim()
             val name = binding.etProfileName.text.toString().trim().ifEmpty {
+                            val parsedM3u = com.orbital.iptv.utils.QrPushServer.parseM3uUrl(url)
+            if (parsedM3u != null) {
+                binding.etServerUrl.setText(parsedM3u.first)
+                binding.etUsername.setText(parsedM3u.second)
+                binding.etPassword.setText(parsedM3u.third)
+                authenticate(parsedM3u.first, parsedM3u.second, parsedM3u.third, name)
+                return@setOnClickListener
+            }
+
                 binding.etProfileName.hint.toString()
             }
 
@@ -170,4 +181,56 @@ class LoginActivity : AppCompatActivity() {
         binding.root.alpha = 0f
         binding.root.animate().alpha(1f).setDuration(800).start()
     }
+      private fun startQrPushServer() {
+        val server = com.orbital.iptv.utils.QrPushServer { name, url, user, pass ->
+            runOnUiThread {
+                binding.etProfileName.setText(name)
+                binding.etServerUrl.setText(url)
+                binding.etUsername.setText(user)
+                binding.etPassword.setText(pass)
+                authenticate(url, user, pass, name)
+            }
+        }
+        server.start()
+        qrServer = server
+        val pushUrl = server.getServerUrl()
+        binding.tvStatus.text = "QR / PHONE LINK: $pushUrl"
+
+        val rootGroup = binding.root as? android.view.ViewGroup ?: return
+        val qrCard = android.widget.LinearLayout(this).apply {
+            orientation = android.widget.LinearLayout.VERTICAL
+            gravity = android.view.Gravity.CENTER
+            setPadding(24, 16, 24, 16)
+            setBackgroundColor(android.graphics.Color.parseColor("#2E1065"))
+        }
+        val qrImg = android.widget.ImageView(this).apply {
+            layoutParams = android.widget.LinearLayout.LayoutParams(220, 220)
+        }
+        val qrLabel = android.widget.TextView(this).apply {
+            text = "امسح الكود أو افتح: $pushUrl"
+            setTextColor(android.graphics.Color.parseColor("#38BDF8"))
+            textSize = 13f
+            gravity = android.view.Gravity.CENTER
+            setPadding(0, 8, 0, 0)
+        }
+        qrCard.addView(qrImg)
+        qrCard.addView(qrLabel)
+        rootGroup.addView(qrCard)
+
+        kotlin.concurrent.thread(isDaemon = true) {
+            try {
+                val encoded = java.net.URLEncoder.encode(pushUrl, "UTF-8")
+                val conn = java.net.URL("https://qrserver.com").openConnection()
+                conn.connectTimeout = 4000
+                val bmp = android.graphics.BitmapFactory.decodeStream(conn.getInputStream())
+                if (bmp != null) runOnUiThread { qrImg.setImageBitmap(bmp) }
+            } catch (_: Exception) {}
+        }
+    }
+
+    override fun onDestroy() {
+        qrServer?.stop()
+        super.onDestroy()
+    }
+  
 }
