@@ -196,42 +196,47 @@ class LoginActivity : AppCompatActivity() {
         val pushUrl = server.getServerUrl()
         binding.tvStatus.text = "QR / PHONE LINK: $pushUrl"
 
-                val outer = binding.root as? android.view.ViewGroup ?: return
-        val rootGroup = (outer.getChildAt(0) as? android.view.ViewGroup) ?: outer
+              val outer = binding.root as? android.view.ViewGroup ?: return
+        val mainRow = (outer.getChildAt(0) as? android.view.ViewGroup) ?: outer
+        val leftPanel = (mainRow.getChildAt(0) as? android.view.ViewGroup) ?: mainRow
+
+        val qrBmp = generateQrBitmap(pushUrl, 220)
         val qrCard = android.widget.LinearLayout(this).apply {
             orientation = android.widget.LinearLayout.VERTICAL
             gravity = android.view.Gravity.CENTER
-            setPadding(24, 16, 24, 16)
-            setBackgroundColor(android.graphics.Color.parseColor("#2E1065"))
+            setPadding(8, 12, 8, 8)
         }
         val qrImg = android.widget.ImageView(this).apply {
-            layoutParams = android.widget.LinearLayout.LayoutParams(220, 220)
+            layoutParams = android.widget.LinearLayout.LayoutParams(150, 150)
+            scaleType = android.widget.ImageView.ScaleType.FIT_CENTER
+            if (qrBmp != null) setImageBitmap(qrBmp)
         }
         val qrLabel = android.widget.TextView(this).apply {
-            text = "امسح الكود أو افتح: $pushUrl"
+            text = "امسح الكود\n$pushUrl"
             setTextColor(android.graphics.Color.parseColor("#38BDF8"))
-            textSize = 13f
+            textSize = 10f
             gravity = android.view.Gravity.CENTER
-            setPadding(0, 8, 0, 0)
+            setPadding(0, 4, 0, 0)
         }
         qrCard.addView(qrImg)
         qrCard.addView(qrLabel)
-        rootGroup.addView(qrCard)
+        leftPanel.addView(qrCard)
+    }
 
-        kotlin.concurrent.thread(isDaemon = true) {
-            try {
-                val encoded = java.net.URLEncoder.encode(pushUrl, "UTF-8")
-                val conn = java.net.URL("https://qrserver.com").openConnection()
-                conn.connectTimeout = 4000
-                val bmp = android.graphics.BitmapFactory.decodeStream(conn.getInputStream())
-                if (bmp != null) runOnUiThread { qrImg.setImageBitmap(bmp) }
-            } catch (_: Exception) {}
+    private fun generateQrBitmap(text: String, size: Int): android.graphics.Bitmap? {
+        return try {
+            val matrix = com.google.zxing.MultiFormatWriter().encode(
+                text, com.google.zxing.BarcodeFormat.QR_CODE, size, size
+            )
+            val bmp = android.graphics.Bitmap.createBitmap(size, size, android.graphics.Bitmap.Config.RGB_565)
+            for (x in 0 until size) {
+                for (y in 0 until size) {
+                    bmp.setPixel(x, y, if (matrix.get(x, y)) android.graphics.Color.BLACK else android.graphics.Color.WHITE)
+                }
+            }
+            bmp
+        } catch (_: Exception) {
+            null
         }
     }
-
-    override fun onDestroy() {
-        qrServer?.stop()
-        super.onDestroy()
-    }
-  
-}
+          
