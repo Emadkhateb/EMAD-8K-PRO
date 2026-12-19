@@ -121,7 +121,7 @@ class NebulaLiveActivity : AppCompatActivity() {
         binding.nbChList.adapter = chAdapter
         binding.nbChList.itemAnimator = null
         binding.nbCatList.nextFocusRightId = binding.nbChList.id
-
+binding.nbCatList.nextFocusUpId = binding.nbCatList.id
         binding.nbCatSearch.addTextChangedListener(simpleWatcher { applyCategoryFilter() })
         binding.nbChSearch.addTextChangedListener(simpleWatcher { applyChannelFilter() })
 
@@ -407,12 +407,9 @@ class NebulaLiveActivity : AppCompatActivity() {
             viewModel.selectXtreamCategory(row.category)
         }
         binding.nbChSearch.setText("")
-                binding.nbChList.postDelayed({
-            binding.nbChList.scrollToPosition(0)
-            val firstChild = binding.nbChList.getChildAt(0)
-            if (firstChild != null) firstChild.requestFocus() else binding.nbChList.requestFocus()
-        }, 250)
-        
+                 binding.nbChList.requestFocus()
+        binding.nbChList.postDelayed({ binding.nbChList.getChildAt(0)?.requestFocus() }, 150)
+          
 
     }
 
