@@ -2,150 +2,94 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0A0916"
-    android:fillViewport="true"
-    android:overScrollMode="never"
-    android:scrollbars="none">
+    android:background="#1E0B3B"
+    android:fillViewport="true">
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="horizontal">
+        android:gravity="center"
+        android:orientation="horizontal"
+        android:padding="24dp">
 
-        <!-- Brand panel -->
-        <FrameLayout
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:background="@drawable/bg_nb_login_left"
-            android:clipChildren="true">
-
-            <View
-                android:layout_width="360dp"
-                android:layout_height="360dp"
-                android:layout_gravity="top|start"
-                android:layout_marginStart="-120dp"
-                android:layout_marginTop="-120dp"
-                android:background="@drawable/bg_nb_glow_indigo" />
-
-            <View
-                android:layout_width="300dp"
-                android:layout_height="300dp"
-                android:layout_gravity="bottom|end"
-                android:layout_marginEnd="-100dp"
-                android:layout_marginBottom="-100dp"
-                android:background="@drawable/bg_nb_glow_cyan" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center"
-                android:gravity="center_horizontal"
-                android:orientation="vertical"
-                android:padding="32dp">
-
-                <FrameLayout
-                    android:layout_width="72dp"
-                    android:layout_height="72dp"
-                    android:background="@drawable/bg_nb_logo">
-
-                    <ImageView
-                        android:layout_width="match_parent"
-                        android:layout_height="match_parent"
-                        android:importantForAccessibility="no"
-                        android:padding="18dp"
-                        android:src="@drawable/ic_nb_play" />
-                </FrameLayout>
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="18dp"
-                    android:text="Orbital"
-                    android:textColor="#FFFFFF"
-                    android:textSize="38sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:gravity="center"
-                    android:text="Live TV, movies and series in one place"
-                    android:textColor="#B8B5D6"
-                    android:textSize="15sp" />
-
-                <LinearLayout
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="22dp"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:background="@drawable/bg_nb_badge"
-                        android:paddingStart="12dp"
-                        android:paddingTop="5dp"
-                        android:paddingEnd="12dp"
-                        android:paddingBottom="5dp"
-                        android:text="Live TV"
-                        android:textColor="#22D3EE"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:background="@drawable/bg_nb_badge"
-                        android:paddingStart="12dp"
-                        android:paddingTop="5dp"
-                        android:paddingEnd="12dp"
-                        android:paddingBottom="5dp"
-                        android:text="TV Guide"
-                        android:textColor="#22D3EE"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:background="@drawable/bg_nb_badge"
-                        android:paddingStart="12dp"
-                        android:paddingTop="5dp"
-                        android:paddingEnd="12dp"
-                        android:paddingBottom="5dp"
-                        android:text="Movies"
-                        android:textColor="#22D3EE"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:background="@drawable/bg_nb_badge"
-                        android:paddingStart="12dp"
-                        android:paddingTop="5dp"
-                        android:paddingEnd="12dp"
-                        android:paddingBottom="5dp"
-                        android:text="Series"
-                        android:textColor="#22D3EE"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-            </LinearLayout>
-        </FrameLayout>
-
-        <!-- Form -->
+        <!-- العمود الأيسر: الشعار + باركود QR السريع -->
         <LinearLayout
-            android:layout_width="460dp"
-            android:layout_height="match_parent"
-            android:gravity="center_vertical"
+            android:id="@+id/left_brand_panel"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="0.9"
+            android:layout_marginEnd="20dp"
+            android:background="@drawable/bg_nb_card_focus"
+            android:gravity="center"
             android:orientation="vertical"
-            android:padding="28dp">
+            android:padding="24dp">
+
+            <TextView
+                android:id="@+id/tv_brand_title"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="EMAD 8K PRO"
+                android:textColor="#FFFFFF"
+                android:textSize="28sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tv_brand_sub"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="LIVE TV • MOVIES • SERIES"
+                android:textColor="#38BDF8"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <!-- إطار الباركود الأبيض -->
+            <FrameLayout
+                android:layout_width="176dp"
+                android:layout_height="176dp"
+                android:layout_marginTop="18dp"
+                android:background="#FFFFFF"
+                android:padding="8dp">
+
+                <ImageView
+                    android:id="@+id/iv_qr_code"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:importantForAccessibility="no"
+                    android:scaleType="fitCenter" />
+            </FrameLayout>
+
+            <TextView
+                android:id="@+id/tv_qr_hint"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:gravity="center"
+                android:text="امسح الكود بهاتفك لإرسال رابط M3U"
+                android:textColor="#FFFFFF"
+                android:textSize="13sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tv_qr_url"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:gravity="center"
+                android:text="http://..."
+                android:textColor="#38BDF8"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- العمود الأيمن: حقول تسجيل الدخول -->
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1.1"
+            android:background="#2E1065"
+            android:orientation="vertical"
+            android:padding="24dp">
 
             <View
                 android:id="@+id/view_accent"
@@ -155,27 +99,26 @@
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="Add a server"
+                android:text="تسجيل الدخول / Add Server"
                 android:textColor="#FFFFFF"
-                android:textSize="26sp"
+                android:textSize="22sp"
                 android:textStyle="bold" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:text="Enter your Xtream Codes details"
-                android:textColor="#8A87B0"
-                android:textSize="13sp" />
+                android:text="أدخل بيانات Xtream أو الصق رابط M3U مباشرة"
+                android:textColor="#BAE6FD"
+                android:textSize="12sp" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="16dp"
-                android:layout_marginBottom="6dp"
-                android:letterSpacing="0.08"
+                android:layout_marginTop="14dp"
+                android:layout_marginBottom="4dp"
                 android:text="PROFILE NAME"
-                android:textColor="#7C6CFF"
+                android:textColor="#38BDF8"
                 android:textSize="11sp"
                 android:textStyle="bold" />
 
@@ -184,7 +127,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="44dp"
                 android:background="@drawable/bg_nb_search"
-                android:hint="My Server"
+                android:hint="EMAD 8K PRO"
                 android:imeOptions="actionNext"
                 android:inputType="text"
                 android:maxLines="1"
@@ -192,17 +135,16 @@
                 android:paddingEnd="14dp"
                 android:singleLine="true"
                 android:textColor="#FFFFFF"
-                android:textColorHint="#6E6B95"
+                android:textColorHint="#93C5FD"
                 android:textSize="14sp" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:layout_marginBottom="6dp"
-                android:letterSpacing="0.08"
-                android:text="SERVER URL"
-                android:textColor="#7C6CFF"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="4dp"
+                android:text="SERVER URL OR M3U LINK"
+                android:textColor="#38BDF8"
                 android:textSize="11sp"
                 android:textStyle="bold" />
 
@@ -211,7 +153,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="44dp"
                 android:background="@drawable/bg_nb_search"
-                android:hint="http://yourserver.com:8080"
+                android:hint="http://server:8080"
                 android:imeOptions="actionNext"
                 android:inputType="textUri"
                 android:maxLines="1"
@@ -219,13 +161,13 @@
                 android:paddingEnd="14dp"
                 android:singleLine="true"
                 android:textColor="#FFFFFF"
-                android:textColorHint="#6E6B95"
+                android:textColorHint="#93C5FD"
                 android:textSize="14sp" />
 
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="10dp"
                 android:orientation="horizontal">
 
                 <LinearLayout
@@ -237,10 +179,9 @@
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginBottom="6dp"
-                        android:letterSpacing="0.08"
+                        android:layout_marginBottom="4dp"
                         android:text="USERNAME"
-                        android:textColor="#7C6CFF"
+                        android:textColor="#38BDF8"
                         android:textSize="11sp"
                         android:textStyle="bold" />
 
@@ -249,7 +190,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="44dp"
                         android:background="@drawable/bg_nb_search"
-                        android:hint="username"
+                        android:hint="Username"
                         android:imeOptions="actionNext"
                         android:inputType="text"
                         android:maxLines="1"
@@ -257,24 +198,23 @@
                         android:paddingEnd="14dp"
                         android:singleLine="true"
                         android:textColor="#FFFFFF"
-                        android:textColorHint="#6E6B95"
+                        android:textColorHint="#93C5FD"
                         android:textSize="14sp" />
                 </LinearLayout>
 
                 <LinearLayout
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
+                    android:layout_marginStart="10dp"
                     android:layout_weight="1"
                     android:orientation="vertical">
 
                     <TextView
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginBottom="6dp"
-                        android:letterSpacing="0.08"
+                        android:layout_marginBottom="4dp"
                         android:text="PASSWORD"
-                        android:textColor="#7C6CFF"
+                        android:textColor="#38BDF8"
                         android:textSize="11sp"
                         android:textStyle="bold" />
 
@@ -283,7 +223,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="44dp"
                         android:background="@drawable/bg_nb_search"
-                        android:hint="password"
+                        android:hint="Password"
                         android:imeOptions="actionDone"
                         android:inputType="textPassword"
                         android:maxLines="1"
@@ -291,7 +231,7 @@
                         android:paddingEnd="14dp"
                         android:singleLine="true"
                         android:textColor="#FFFFFF"
-                        android:textColorHint="#6E6B95"
+                        android:textColorHint="#93C5FD"
                         android:textSize="14sp" />
                 </LinearLayout>
             </LinearLayout>
@@ -300,8 +240,8 @@
                 android:id="@+id/tv_error"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:textColor="#FF5C6C"
+                android:layout_marginTop="8dp"
+                android:textColor="#FCA5A5"
                 android:textSize="12sp"
                 android:textStyle="bold"
                 android:visibility="gone" />
@@ -311,18 +251,18 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center"
-                android:layout_marginTop="10dp"
-                android:indeterminateTint="#7C6CFF"
+                android:layout_marginTop="8dp"
+                android:indeterminateTint="#38BDF8"
                 android:visibility="gone" />
 
             <TextView
                 android:id="@+id/tv_status"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="14dp"
+                android:layout_marginTop="10dp"
                 android:layout_marginBottom="10dp"
-                android:text="Ready to connect"
-                android:textColor="#8A87B0"
+                android:text="جاهز للاتصال"
+                android:textColor="#BAE6FD"
                 android:textSize="12sp" />
 
             <Button
@@ -331,10 +271,10 @@
                 android:layout_height="48dp"
                 android:background="@drawable/bg_nb_watch"
                 android:stateListAnimator="@null"
-                android:text="Connect"
+                android:text="اتصال / Connect"
                 android:textAllCaps="false"
                 android:textColor="#FFFFFF"
-                android:textSize="15sp"
+                android:textSize="16sp"
                 android:textStyle="bold" />
         </LinearLayout>
     </LinearLayout>
