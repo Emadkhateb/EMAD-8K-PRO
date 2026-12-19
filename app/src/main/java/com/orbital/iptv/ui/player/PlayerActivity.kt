@@ -500,7 +500,7 @@ class PlayerActivity : AppCompatActivity() {
 
                 KeyEvent.KEYCODE_DPAD_UP -> {
                     if (binding.hudOverlay.visibility != View.VISIBLE) {
-                        if (isLive && ChannelQueue.entries.size > 1) { changeChannel(-1); return true }
+                        if (isLive && ChannelQueue.entries.size > 1) { changeChannel(1); return true }
                     } else if (isLive && currentFocus == binding.btnRecord) {
                         binding.btnBack.requestFocus()
                         return true
@@ -508,7 +508,7 @@ class PlayerActivity : AppCompatActivity() {
                 }
                 KeyEvent.KEYCODE_DPAD_DOWN -> {
                     if (binding.hudOverlay.visibility != View.VISIBLE) {
-                        if (isLive && ChannelQueue.entries.size > 1) { changeChannel(+1); return true }
+                        if (isLive && ChannelQueue.entries.size > 1) { changeChannel(-1); return true }
                     } else if (isLive && binding.btnRecord.visibility == View.VISIBLE) {
                         if (binding.hudOverlay.findFocus() != null) {
                             binding.btnRecord.requestFocus()
