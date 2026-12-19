@@ -196,31 +196,10 @@ class LoginActivity : AppCompatActivity() {
         val pushUrl = server.getServerUrl()
         binding.tvStatus.text = "QR / PHONE LINK: $pushUrl"
 
-              val outer = binding.root as? android.view.ViewGroup ?: return
-        val mainRow = (outer.getChildAt(0) as? android.view.ViewGroup) ?: outer
-        val leftPanel = (mainRow.getChildAt(0) as? android.view.ViewGroup) ?: mainRow
-
-        val qrBmp = generateQrBitmap(pushUrl, 220)
-        val qrCard = android.widget.LinearLayout(this).apply {
-            orientation = android.widget.LinearLayout.VERTICAL
-            gravity = android.view.Gravity.CENTER
-            setPadding(8, 12, 8, 8)
-        }
-        val qrImg = android.widget.ImageView(this).apply {
-            layoutParams = android.widget.LinearLayout.LayoutParams(150, 150)
-            scaleType = android.widget.ImageView.ScaleType.FIT_CENTER
-            if (qrBmp != null) setImageBitmap(qrBmp)
-        }
-        val qrLabel = android.widget.TextView(this).apply {
-            text = "امسح الكود\n$pushUrl"
-            setTextColor(android.graphics.Color.parseColor("#38BDF8"))
-            textSize = 10f
-            gravity = android.view.Gravity.CENTER
-            setPadding(0, 4, 0, 0)
-        }
-        qrCard.addView(qrImg)
-        qrCard.addView(qrLabel)
-        leftPanel.addView(qrCard)
+    val qrBmp = generateQrBitmap(pushUrl, 240)
+if (qrBmp != null) binding.ivQrCode.setImageBitmap(qrBmp)
+binding.tvQrUrl.text = pushUrl
+          
     }
 
     private fun generateQrBitmap(text: String, size: Int): android.graphics.Bitmap? {
