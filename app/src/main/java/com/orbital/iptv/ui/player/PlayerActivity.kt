@@ -503,11 +503,18 @@ class PlayerActivity : AppCompatActivity() {
                     if (event.action == KeyEvent.ACTION_DOWN) changeChannel(1)
                     return true
                 }
-                if (binding.hudOverlay.visibility != View.VISIBLE) {
-                    if (event.action == KeyEvent.ACTION_DOWN) showOverlay()
+                              if (binding.hudOverlay.visibility != View.VISIBLE) {
+                    if (event.action == KeyEvent.ACTION_DOWN) {
+                        showOverlay()
+                        binding.btnAudio.post { binding.btnAudio.requestFocus() }
+                    }
                     return true
                 }
-                return super.dispatchKeyEvent(event)
+                if (event.action == KeyEvent.ACTION_DOWN) {
+                    binding.btnAudio.requestFocus()
+                }
+                return true
+  
             }
             KeyEvent.KEYCODE_DPAD_DOWN -> {
                 if (isLive && ChannelQueue.entries.size > 1) {
