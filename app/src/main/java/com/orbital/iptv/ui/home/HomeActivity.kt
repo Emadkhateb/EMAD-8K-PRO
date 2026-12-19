@@ -401,7 +401,7 @@ class HomeActivity : AppCompatActivity() {
         items += Item("CHECK FOR UPDATES")                { checkForUpdatesManually() }
         items += Item("CLEAR ALL SAVED DATA")             { confirmClearAllData() }
         val versionName = try { packageManager.getPackageInfo(packageName, 0).versionName } catch (_: Exception) { "?" }
-        items += Item("ORBITAL  v$versionName")           { }
+        items += Item("EMAD 8K PRO v$versionName")           { }
 
         val labels = items.map { it.label }.toTypedArray()
         androidx.appcompat.app.AlertDialog.Builder(this, com.orbital.iptv.utils.ThemeManager.dialogStyle())
@@ -629,7 +629,7 @@ class HomeActivity : AppCompatActivity() {
         binding.epgView.showLogos = PrefsManager.isChannelLogosEnabled(this)
         binding.epgView.setRows(rows)
         binding.epgView.scrollToNow()
-
+binding.epgView.post
         epgLoadingJob?.cancel()
         val creds = PrefsManager.getCredentials(this) ?: return
         // Only the priority window (below) is actually fetched on this load — checking staleness
