@@ -171,6 +171,11 @@ class NebulaLiveActivity : AppCompatActivity() {
             if (state.selectedXtreamCategory != null && !state.isLoading) {
                 allChannels = state.channels
                 applyChannelFilter()
+                                  binding.nbChList.post {
+                        binding.nbChList.scrollToPosition(0)
+                        binding.nbChList.getChildAt(0)?.requestFocus()
+                    }
+  
             }
         }
         viewModel.epgUpdate.observe(this) { streamId -> loadNowFromCache(streamId) }
