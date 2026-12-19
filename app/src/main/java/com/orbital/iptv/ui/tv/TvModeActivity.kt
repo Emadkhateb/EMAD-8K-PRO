@@ -961,6 +961,10 @@ class TvModeActivity : AppCompatActivity() {
 
         refreshCategoryChannels()
         loadChannelPanel(categoryChannels)
+         binding.layoutChannelsSplit.postDelayed({
+         binding.layoutChannelsSplit.focusSearch(View.FOCUS_DOWN)?.requestFocus()
+             ?: binding.layoutChannelsSplit.requestFocus()
+     }, 90)    
     }
 
     /** Open the CATEGORIES panel (category picker). */
