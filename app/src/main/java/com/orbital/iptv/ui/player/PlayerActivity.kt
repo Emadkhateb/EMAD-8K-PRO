@@ -521,9 +521,6 @@ class PlayerActivity : AppCompatActivity() {
                 return super.dispatchKeyEvent(event)
             }
 
-                        }
-                    }
-                }
 
                 KeyEvent.KEYCODE_DPAD_CENTER,
                 KeyEvent.KEYCODE_ENTER,
