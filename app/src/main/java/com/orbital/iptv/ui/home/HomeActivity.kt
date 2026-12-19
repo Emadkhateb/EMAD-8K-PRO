@@ -951,7 +951,9 @@ class HomeActivity : AppCompatActivity() {
                     if (PinManager.isCategoryLocked(this@HomeActivity, category.categoryId)) {
                         promptPin("ENTER PIN TO VIEW CATEGORY") { viewModel.selectXtreamCategory(category) }
                     } else {
-                        viewModel.selectXtreamCategory(category)
+                      viewModel.selectXtreamCategory(category)
+                      binding.epgView.postDelayed({ binding.epgView.requestFocus() }, 180)
+
                     }
                 }
             }
