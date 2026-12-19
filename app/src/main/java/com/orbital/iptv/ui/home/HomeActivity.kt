@@ -629,7 +629,8 @@ class HomeActivity : AppCompatActivity() {
         binding.epgView.showLogos = PrefsManager.isChannelLogosEnabled(this)
         binding.epgView.setRows(rows)
         binding.epgView.scrollToNow()
-binding.epgView.post
+binding.epgView.post { binding.epgView.requestFocus() }
+
         epgLoadingJob?.cancel()
         val creds = PrefsManager.getCredentials(this) ?: return
         // Only the priority window (below) is actually fetched on this load — checking staleness
