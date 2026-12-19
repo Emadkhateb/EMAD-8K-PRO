@@ -401,6 +401,12 @@ class NebulaLiveActivity : AppCompatActivity() {
             viewModel.selectXtreamCategory(row.category)
         }
         binding.nbChSearch.setText("")
+                binding.nbChList.postDelayed({
+            binding.nbChList.scrollToPosition(0)
+            binding.nbChList.findViewHolderForAdapterPosition(0)?.itemView?.requestFocus()
+                ?: binding.nbChList.requestFocus()
+        }, 120)
+
     }
 
     private fun promptPin(onOk: () -> Unit) {
