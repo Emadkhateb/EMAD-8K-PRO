@@ -1689,16 +1689,13 @@ class PlayerActivity : AppCompatActivity() {
 
         val dialog = android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
             .setTitle("قائمة القنوات (${entries.size})")
-            .setSingleChoiceItems(names, currentIdx) { dlg, which ->
+                       .setSingleChoiceItems(names, currentIdx) { dlg, which ->
                 dlg.dismiss()
-                val entry = entries.getOrNull(which) ?: return@setSingleChoiceItems
-                ChannelQueue.currentIndex = which
-                intent.putExtra("EXTRA_STREAM_URL", entry.url)
-                intent.putExtra("EXTRA_STREAM_NAME", entry.name)
-                intent.putExtra("EXTRA_STREAM_ID", entry.streamId)
-                intent.putExtra("EXTRA_STREAM_ICON", entry.icon)
-                recreate()
-            }
+                if (which != ChannelQueue.currentIndex) {
+                    ChannelQueue.currentIndex = (which - 1 + entries.size) % entries.size
+                    changeChannel(1)
+                }
+            } 
             .create()
 
         dialog.show()
