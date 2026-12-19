@@ -264,7 +264,6 @@
                 android:layout_height="48dp"
                 android:layout_marginEnd="4dp"
                 android:background="@drawable/bg_nb_topnav_item"
-              android:visibility="gone"
                 android:clickable="true"
                 android:contentDescription="Emby"
                 android:focusable="true"
@@ -307,7 +306,7 @@
                 android:orientation="horizontal"
                 android:paddingStart="6dp"
                 android:paddingEnd="6dp"
-                android:visibility="gone">
+              
 
                 <ImageView
                     android:layout_width="36dp"
@@ -332,7 +331,6 @@
                 android:id="@+id/nav_torbox"
                 android:layout_width="wrap_content"
                 android:layout_height="48dp"
-              android:visibility="gone"
                 android:layout_marginEnd="4dp"
                 android:background="@drawable/bg_nb_topnav_item"
                 android:clickable="true"
