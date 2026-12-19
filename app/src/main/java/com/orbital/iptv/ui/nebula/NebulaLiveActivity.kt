@@ -120,6 +120,7 @@ class NebulaLiveActivity : AppCompatActivity() {
         binding.nbChList.layoutManager = LinearLayoutManager(this)
         binding.nbChList.adapter = chAdapter
         binding.nbChList.itemAnimator = null
+        binding.nbCatList.nextFocusRightId = binding.nbChList.id
 
         binding.nbCatSearch.addTextChangedListener(simpleWatcher { applyCategoryFilter() })
         binding.nbChSearch.addTextChangedListener(simpleWatcher { applyChannelFilter() })
@@ -403,9 +404,10 @@ class NebulaLiveActivity : AppCompatActivity() {
         binding.nbChSearch.setText("")
                 binding.nbChList.postDelayed({
             binding.nbChList.scrollToPosition(0)
-            binding.nbChList.findViewHolderForAdapterPosition(0)?.itemView?.requestFocus()
-                ?: binding.nbChList.requestFocus()
-        }, 120)
+            val firstChild = binding.nbChList.getChildAt(0)
+            if (firstChild != null) firstChild.requestFocus() else binding.nbChList.requestFocus()
+        }, 250)
+        
 
     }
 
