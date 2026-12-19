@@ -520,8 +520,11 @@ class PlayerActivity : AppCompatActivity() {
                 KeyEvent.KEYCODE_DPAD_CENTER,
                 KeyEvent.KEYCODE_ENTER,
                 KeyEvent.KEYCODE_BUTTON_SELECT -> {
-                    if (binding.hudOverlay.visibility != View.VISIBLE) {
-                        showOverlay(); return true
+                  if (isLive && ChannelQueue.entries.isNotEmpty()) {
+    showQuickChannelList(); return true
+} else if (binding.hudOverlay.visibility != View.VISIBLE) {
+    showOverlay(); return true  
+
                     } else if (!isLive) {
                         val f = currentFocus
                         if (f == null || f == binding.root || f == binding.surfaceView) {
@@ -1676,5 +1679,32 @@ class PlayerActivity : AppCompatActivity() {
             player.removeListener(playerListener)
             player.release()
         }
+           private fun showQuickChannelList() {
+        val entries = ChannelQueue.entries
+        if (entries.isEmpty()) return
+        val names = entries.mapIndexed { idx, e -> "${idx + 1}. ${e.name}" }.toTypedArray()
+        val currentIdx = ChannelQueue.currentIndex.coerceIn(0, entries.lastIndex)
+
+        val dialog = android.app.AlertDialog.Builder(this, android.R.style.Theme_DeviceDefault_Dialog_Alert)
+            .setTitle("قائمة القنوات (${entries.size})")
+            .setSingleChoiceItems(names, currentIdx) { dlg, which ->
+                dlg.dismiss()
+                if (which != ChannelQueue.currentIndex) {
+                    changeChannelTo(which)
+                }
+            }
+            .create()
+
+        dialog.show()
+        dialog.window?.apply {
+            setBackgroundDrawable(android.graphics.drawable.ColorDrawable(android.graphics.Color.parseColor("#E61E0B3B")))
+            setGravity(android.view.Gravity.START or android.view.Gravity.CENTER_VERTICAL)
+            setLayout((resources.displayMetrics.widthPixels * 0.38).toInt(), android.view.ViewGroup.LayoutParams.MATCH_PARENT)
+        }
+        dialog.listView?.apply {
+            setSelection(currentIdx)
+            requestFocus()
+        }
     }
+ 
 }
