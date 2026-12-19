@@ -960,13 +960,10 @@ class HomeActivity : AppCompatActivity() {
             binding.originalCatContainer?.addView(tv)
         }
 
-        if (hadFocus) {
-            val container = binding.originalCatContainer
-            for (i in 0 until (container?.childCount ?: 0)) {
-                val child = container!!.getChildAt(i)
-                if (child.tag == selected?.categoryId) { child.requestFocus(); break }
-            }
+               if (hadFocus) {
+            binding.epgView.post { binding.epgView.requestFocus() }
         }
+ 
     }
 
     private fun toggleChannelLogos() {
