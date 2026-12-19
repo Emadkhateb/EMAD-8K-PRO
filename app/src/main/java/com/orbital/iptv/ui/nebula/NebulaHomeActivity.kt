@@ -110,7 +110,7 @@ class NebulaHomeActivity : AppCompatActivity() {
         binding = ActivityNebulaHomeBinding.inflate(layoutInflater)
         setContentView(binding.root)
         setupNav()
-
+setupBigCards()
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
             override fun handleOnBackPressed() {
                 AlertDialog.Builder(this@NebulaHomeActivity, ThemeManager.dialogStyle())
@@ -122,6 +122,22 @@ class NebulaHomeActivity : AppCompatActivity() {
             }
         })
     }
+ private fun setupBigCards() {
+     val cards = listOf(
+         binding.cardBigLive to binding.rail.navLive,
+         binding.cardBigMovies to binding.rail.navMovies,
+         binding.cardBigSeries to binding.rail.navSeries,
+         binding.cardBigSettings to binding.rail.navSettings
+     )
+     for ((card, navTarget) in cards) {
+         card.setOnClickListener { navTarget.performClick() }
+         card.setOnFocusChangeListener { v, hasFocus ->
+             val scale = if (hasFocus) 1.07f else 1.0f
+             v.animate().scaleX(scale).scaleY(scale).setDuration(150).start()
+         }
+     }
+     binding.cardBigLive.post { binding.cardBigLive.requestFocus() }
+ }
 
     override fun onResume() {
         super.onResume()
