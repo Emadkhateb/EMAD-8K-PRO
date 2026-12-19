@@ -1678,8 +1678,10 @@ class PlayerActivity : AppCompatActivity() {
         if (::player.isInitialized) {
             player.removeListener(playerListener)
             player.release()
-        }
-           private fun showQuickChannelList() {
+         }
+    }
+
+    private fun showQuickChannelList() {
         val entries = ChannelQueue.entries
         if (entries.isEmpty()) return
         val names = entries.mapIndexed { idx, e -> "${idx + 1}. ${e.name}" }.toTypedArray()
@@ -1689,9 +1691,13 @@ class PlayerActivity : AppCompatActivity() {
             .setTitle("قائمة القنوات (${entries.size})")
             .setSingleChoiceItems(names, currentIdx) { dlg, which ->
                 dlg.dismiss()
-                if (which != ChannelQueue.currentIndex) {
-                    changeChannelTo(which)
-                }
+                val entry = entries.getOrNull(which) ?: return@setSingleChoiceItems
+                ChannelQueue.currentIndex = which
+                intent.putExtra("EXTRA_STREAM_URL", entry.url)
+                intent.putExtra("EXTRA_STREAM_NAME", entry.name)
+                intent.putExtra("EXTRA_STREAM_ID", entry.streamId)
+                intent.putExtra("EXTRA_STREAM_ICON", entry.icon)
+                recreate()
             }
             .create()
 
@@ -1706,6 +1712,6 @@ class PlayerActivity : AppCompatActivity() {
             requestFocus()
         }
     }
-
-    } 
 }
+       
+           
