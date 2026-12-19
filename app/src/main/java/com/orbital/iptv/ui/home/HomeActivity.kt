@@ -960,9 +960,13 @@ class HomeActivity : AppCompatActivity() {
             binding.originalCatContainer?.addView(tv)
         }
 
-               if (hadFocus) {
-            binding.epgView.post { binding.epgView.requestFocus() }
+                 if (hadFocus) {
+            binding.originalCatContainer.post {
+                val nextRight = binding.originalCatContainer.focusSearch(android.view.View.FOCUS_RIGHT)
+                if (nextRight != null) nextRight.requestFocus() else binding.epgView.requestFocus()
+            }
         }
+  
  
     }
 
