@@ -630,9 +630,7 @@ class HomeActivity : AppCompatActivity() {
         binding.epgView.setRows(rows)
         binding.epgView.scrollToNow()
         binding.epgView.postDelayed({
-            binding.epgView.focusSearch(android.view.View.FOCUS_DOWN)?.requestFocus()
-                ?: binding.epgView.requestFocus()
-        }, 120)
+            
 
 
         epgLoadingJob?.cancel()
@@ -823,6 +821,7 @@ class HomeActivity : AppCompatActivity() {
             binding.tvChannelCount?.text = "${state.channels.size} CHANNELS"
 
             setupCategoryMenu(state.xtreamCategories, state.selectedXtreamCategory)
+            if (state.channels.isNotEmpty()) binding.epgView.post { binding.epgView.requestFocus() }
         }
     }
 
