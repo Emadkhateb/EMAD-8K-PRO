@@ -1707,5 +1707,5 @@ class PlayerActivity : AppCompatActivity() {
         }
     }
 
- 
+    } 
 }
