@@ -388,6 +388,7 @@
                 android:paddingEnd="18dp"
                 android:clickable="true"
                 android:focusable="true"
+                android:nextFocusUp="@+id/btn_audio"
                 android:layout_marginEnd="8dp" />
 
             <TextView
@@ -405,6 +406,7 @@
                 android:paddingEnd="18dp"
                 android:clickable="true"
                 android:focusable="true"
+                android:nextFocusUp="@+id/btn_audio"
                 android:layout_marginEnd="8dp" />
 
             <TextView
@@ -434,6 +436,7 @@
                 android:paddingEnd="18dp"
                 android:clickable="true"
                 android:focusable="true"
+                android:nextFocusUp="@+id/btn_audio"
                 android:layout_marginStart="8dp" />
 
         </LinearLayout>
