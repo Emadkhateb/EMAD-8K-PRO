@@ -629,7 +629,11 @@ class HomeActivity : AppCompatActivity() {
         binding.epgView.showLogos = PrefsManager.isChannelLogosEnabled(this)
         binding.epgView.setRows(rows)
         binding.epgView.scrollToNow()
-binding.epgView.post { binding.epgView.requestFocus() }
+        binding.epgView.postDelayed({
+            binding.epgView.focusSearch(android.view.View.FOCUS_DOWN)?.requestFocus()
+                ?: binding.epgView.requestFocus()
+        }, 120)
+
 
         epgLoadingJob?.cancel()
         val creds = PrefsManager.getCredentials(this) ?: return
