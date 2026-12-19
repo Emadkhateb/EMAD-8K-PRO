@@ -498,21 +498,29 @@ class PlayerActivity : AppCompatActivity() {
                     if (!isLive && !isOverlayFocused()) { seekBy(SEEK_STEP_MS); return true }
                 }
 
-                KeyEvent.KEYCODE_DPAD_UP -> {
-                    if (binding.hudOverlay.visibility != View.VISIBLE) {
-                        if (isLive && ChannelQueue.entries.size > 1) { changeChannel(1); return true }
-                    } else if (isLive && currentFocus == binding.btnRecord) {
-                        binding.btnBack.requestFocus()
-                        return true
-                    }
+                            KeyEvent.KEYCODE_DPAD_UP -> {
+                if (isLive && ChannelQueue.entries.size > 1) {
+                    if (event.action == KeyEvent.ACTION_DOWN) changeChannel(1)
+                    return true
                 }
-                KeyEvent.KEYCODE_DPAD_DOWN -> {
-                    if (binding.hudOverlay.visibility != View.VISIBLE) {
-                        if (isLive && ChannelQueue.entries.size > 1) { changeChannel(-1); return true }
-                    } else if (isLive && binding.btnRecord.visibility == View.VISIBLE) {
-                        if (binding.hudOverlay.findFocus() != null) {
-                            binding.btnRecord.requestFocus()
-                            return true
+                if (binding.hudOverlay.visibility != View.VISIBLE) {
+                    if (event.action == KeyEvent.ACTION_DOWN) showOverlay()
+                    return true
+                }
+                return super.dispatchKeyEvent(event)
+            }
+            KeyEvent.KEYCODE_DPAD_DOWN -> {
+                if (isLive && ChannelQueue.entries.size > 1) {
+                    if (event.action == KeyEvent.ACTION_DOWN) changeChannel(-1)
+                    return true
+                }
+                if (binding.hudOverlay.visibility != View.VISIBLE) {
+                    if (event.action == KeyEvent.ACTION_DOWN) showOverlay()
+                    return true
+                }
+                return super.dispatchKeyEvent(event)
+            }
+
                         }
                     }
                 }
